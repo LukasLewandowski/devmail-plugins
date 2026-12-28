@@ -1,7 +1,7 @@
 {
   "name": "devmail",
   "displayName": "DevMail",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read and search your DevMail test inbox from Claude Code: wait for verification emails, extract links and OTP codes, inspect headers and attachments.",
   "author": {
     "name": "DevMail",
