@@ -11,9 +11,14 @@ The `devmail` plugin connects Claude Code to your DevMail inbox. Claude can wait
 /plugin install devmail@devmail-plugins
 ```
 
-Claude Code asks for your DevMail API key (`mlb_...`) when the plugin is enabled. Create one at https://devmail.space/settings. The key is stored in your system keychain, not in settings files.
+Claude Code asks for your DevMail API key (`mlb_...`) when the plugin is enabled. Create one at https://devmail.space/settings/api-keys. The key is kept in Claude Code's credential store (the macOS Keychain, or `~/.claude/.credentials.json` where no keychain is available), not in `settings.json`.
 
-Check the connection with `/mcp`. The `plugin:devmail:devmail` server should be connected with 6 tools.
+Run `/devmail:inbox` to check the setup. It should show your inbox address and the latest emails. If it doesn't, set the key again with `/plugin configure devmail@devmail-plugins`:
+
+- **Authentication error:** the key is wrong or expired. `/mcp` still shows the `plugin:devmail:devmail` server as connected with 6 tools, because the key is only checked when a tool runs.
+- **No `plugin:devmail:devmail` server in `/mcp`:** no key is set.
+
+Updates are not automatic. Run `claude plugin update devmail@devmail-plugins` in your shell, or turn on auto-update for `devmail-plugins` under **Marketplaces** in `/plugin`.
 
 ## Skills
 
@@ -46,7 +51,7 @@ All tools are read-only. Nothing in your inbox is changed or deleted.
 | `api_key` | – | Required. Your `mlb_...` key. |
 | `mcp_url` | `https://mcp.devmail.space/mcp` | Change only to test a local MCP server, for example `http://localhost:8787/mcp`. |
 
-To change them later, open `/plugin`, select `devmail` and configure it.
+To change them later, run `/plugin configure devmail@devmail-plugins`.
 
 ## Privacy
 

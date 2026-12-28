@@ -10,7 +10,7 @@ Tests in CI talk to the DevMail **REST API**, not to the MCP tools of this plugi
 ## API basics
 
 - Base URL: `https://api.devmail.space/api/v1`
-- Auth header: `Authorization: Bearer <key>`. Read the key from an environment variable (for example `DEVMAIL_API_KEY`), never hard-code it. Keys are created at https://devmail.space/settings.
+- Auth header: `Authorization: Bearer <key>`. Read the key from an environment variable (for example `DEVMAIL_API_KEY`), never hard-code it. Keys are created at https://devmail.space/settings/api-keys.
 - `GET /messages?to=&from=&subject=&since=&before=&has=attachment&limit=&start=` returns `{ total, count, start, messages: [{ id, from, to, subject, snippet, hasAttachments, attachmentCount, size, receivedAt }] }`, newest first. Text filters are case-insensitive partial matches. `limit` is 1–20.
 - `GET /message/:id` returns the full message with `body.text`, `body.html`, `attachments: [{ partId, filename, contentType, size }]`, `size` and `receivedAt`.
 - `GET /message/:id/headers`, `GET /message/:id/attachment/:partId` (binary), `GET /messages/count`, `GET /info` (inbox address and usage).

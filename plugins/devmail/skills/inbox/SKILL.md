@@ -19,4 +19,4 @@ Arguments: `$ARGUMENTS`
 3. Show the result as a compact table: received time (local, relative if recent), from, to, subject, attachment count, message id. Newest first. Mention `total` when it is larger than the rows shown.
 4. If nothing matches, say so and suggest loosening the filter. Do not fetch full message bodies unless the user asks; point them to `/devmail:wait-for-email` or `/devmail:attachments` instead.
 
-If a tool returns an authentication error, tell the user to check the API key in the plugin settings (`/plugin` → devmail → configure) and that keys come from https://devmail.space/settings.
+If a tool returns an authentication error, tell the user to set the API key again with `/plugin configure devmail@devmail-plugins` and that keys come from https://devmail.space/settings/api-keys.

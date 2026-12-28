@@ -24,7 +24,7 @@
     "api_key": {
       "type": "string",
       "title": "DevMail API key",
-      "description": "Your mlb_... API key from https://devmail.space/settings",
+      "description": "Your mlb_... API key from https://devmail.space/settings/api-keys",
       "required": true,
       "sensitive": true
     },
